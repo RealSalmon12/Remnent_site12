@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remnant 코딩 동아리 포트폴리오</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <img src="logo.png" alt="Remnant 로고" class="logo">
+            <h1>Remnant Project Archive</h1>
+        </div>
+    </header>
+
+    <main>
+        <div id="portfolio-grid" class="grid"></div>
+    </main>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-title"></h2>
+            <p id="modal-tech" style="color: #1A53FF; font-weight: 600; font-size: 14px;"></p>
+            <hr style="border: 0; height: 1px; background: #eee; margin: 20px 0;">
+            <p id="modal-body" style="line-height: 1.8; color: #555;"></p>
+        </div>
+    </div>
+
+    <script>
+        // 동아리 프로젝트 데이터 (내용을 자유롭게 수정/추가하세요)
+        const projects = [
+            {
+                id: 1,
+                title: 'AI 기반 코드 리뷰어 서비스',
+                tech: 'Python, TensorFlow',
+                content: '딥러닝 모델을 활용하여 작성된 코드의 잠재적인 버그를 찾아내고, 효율적인 리팩토링 방안을 제안하는 프로젝트입니다.'
+            },
+            {
+                id: 2,
+                title: '교내 커뮤니티 매핑 플랫폼',
+                tech: 'React, Firebase',
+                content: '학생들이 학교 근처의 편의 시설이나 위험 요소를 지도로 공유하고 실시간으로 소통할 수 있는 웹 앱입니다.'
+            },
+            {
+                id: 3,
+                title: '블록체인 활용 학생 투표 시스템',
+                tech: 'Solidity, Web3.js',
+                content: '이더리움 네트워크를 기반으로 선거 과정의 투명성을 보장하고 결과 조작을 원천 차단하는 투표 시스템입니다.'
+            },
+            {
+                id: 4,
+                title: '스마트 강의실 관리 IoT 서비스',
+                tech: 'Arduino, Node.js',
+                content: '센서를 통해 강의실의 조명과 냉난방을 자동으로 제어하여 에너지를 절약하는 시스템을 구축했습니다.'
+            }
+        ];
+
+        const grid = document.getElementById('portfolio-grid');
+
+        // 데이터를 화면에 그리는 함수
+        projects.forEach(p => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <span style="font-size: 12px; color: #666;">Project 0${p.id}</span>
+                <h3>${p.title}</h3>
+                <p style="color: #888; font-size: 14px;">${p.tech}</p>
+                <div class="view-more">상세 내용 보기 →</div>
+            `;
+
+            card.onclick = () => {
+                document.getElementById('modal-title').innerText = p.title;
+                document.getElementById('modal-tech').innerText = p.tech;
+                document.getElementById('modal-body').innerText = p.content;
+                document.getElementById('modal').style.display = 'block';
+            };
+            grid.appendChild(card);
+        });
+
+        // 모달 닫기 기능
+        document.querySelector('.close').onclick = () => {
+            document.getElementById('modal').style.display = 'none';
+        };
+
+        // 모달 외부 클릭 시 닫기
+        window.onclick = (event) => {
+            const modal = document.getElementById('modal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        };
+    </script>
+</body>
+
+</html>
